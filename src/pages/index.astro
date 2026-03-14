@@ -1,19 +1,246 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+// Movement Challenge Cube – Age 14
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>קוביית אתגרי תנועה – גיל 14</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Segoe UI, Arial, sans-serif;
+            background: linear-gradient(180deg, #eef4ff, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin: 0;
+            color: #243a5e;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #4c6588;
+            max-width: 700px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .scene {
+            width: 360px;
+            height: 360px;
+            perspective: 1000px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.6s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .cube__face {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+            border: 3px solid #e7edf7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 10px;
+            gap: 6px;
+        }
+
+        .face-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #243a5e;
+        }
+
+        .cartoon {
+            width: 100%;
+            height: 85%;
+            object-fit: contain;
+            border-radius: 18px;
+        }
+
+        .face-1 { transform: rotateY(0deg) translateZ(180px); }
+        .face-2 { transform: rotateY(90deg) translateZ(180px); }
+        .face-3 { transform: rotateY(180deg) translateZ(180px); }
+        .face-4 { transform: rotateY(-90deg) translateZ(180px); }
+        .face-5 { transform: rotateX(90deg) translateZ(180px); }
+        .face-6 { transform: rotateX(-90deg) translateZ(180px); }
+
+        button {
+            border: none;
+            border-radius: 40px;
+            padding: 16px 28px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #2ecc71;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .15);
+            transition: .2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        .result-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .result {
+            background: white;
+            padding: 20px 28px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .12);
+            font-size: 22px;
+            font-weight: 700;
+            color: #243a5e;
+            text-align: center;
+            min-width: 320px;
+        }
+
+        .speak-btn {
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            font-size: 28px;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .speak-btn:hover { transform: scale(1.1); background: #2980b9; }
+    </style>
+</head>
+
+<body>
+
+    <h1>קוביית אתגרי תנועה</h1>
+    <p class="subtitle">לחצו על הכפתור והקובייה תבחר תרגיל. כל צד מציג איור קרטוני של נער או נערה שמבצעים את המשימה.</p>
+
+    <div class="scene">
+        <div class="cube" id="cube">
+
+            <!-- קפיצה על רגל אחת -->
+            <div class="cube__face face-1">
+                <img class="cartoon" src="/images/cube/boy_hop.png" alt="קפיצה על רגל אחת" />
+                <div class="face-title">קפיצה על רגל אחת</div>
+            </div>
+
+            <!-- עמידה על רגל אחת -->
+            <div class="cube__face face-2">
+                <img class="cartoon" src="/images/cube/girl_balance.png" alt="עמידה על רגל אחת" />
+                <div class="face-title">עמידה על רגל אחת</div>
+            </div>
+
+            <!-- פלאנק -->
+            <div class="cube__face face-3">
+                <img class="cartoon" src="/images/cube/boy_plank.png" alt="פלאנק" />
+                <div class="face-title">פלאנק</div>
+            </div>
+
+            <!-- תנוחת עץ -->
+            <div class="cube__face face-4">
+                <img class="cartoon" src="/images/cube/boy_tree_pose.png" alt="תנוחת עץ" />
+                <div class="face-title">תנוחת עץ</div>
+            </div>
+
+            <!-- סקוואט -->
+            <div class="cube__face face-5">
+                <img class="cartoon" src="/images/cube/girl_squat.png" alt="סקוואט" />
+                <div class="face-title">סקוואט</div>
+            </div>
+
+            <!-- לאנג' -->
+            <div class="cube__face face-6">
+                <img class="cartoon" src="/images/cube/girl_lunge.png" alt="לאנג'" />
+                <div class="face-title">לאנג'</div>
+            </div>
+
+        </div>
+    </div>
+
+    <button id="rollBtn">🎲 סובבי את הקובייה</button>
+
+    <div class="result-wrapper">
+        <button class="speak-btn" id="speakBtn" title="הקראה בקול">🔊</button>
+        <div class="result" id="result">לחצו כדי לקבל משימה</div>
+    </div>
+
+    <script is:inline>
+        const activities = [
+            { task: "קפצו על רגל אחת 10 פעמים ושמרו על יציבות", rotateX: 0,    rotateY: 0 },
+            { task: "עמדו על רגל אחת 20 שניות",                  rotateX: 0,    rotateY: -90 },
+            { task: "בצעו פלאנק 30 שניות",                       rotateX: 0,    rotateY: -180 },
+            { task: "עמדו בתנוחת עץ 20 שניות",                   rotateX: 0,    rotateY: 90 },
+            { task: "בצעו 12 סקוואטים",                          rotateX: -90,  rotateY: 0 },
+            { task: "בצעו 10 לאנג'ים לכל רגל",                   rotateX: 90,   rotateY: 0 }
+        ];
+
+        let spinCount = 0;
+
+        document.getElementById('rollBtn').addEventListener('click', function rollDice() {
+            const randomIndex = Math.floor(Math.random() * activities.length);
+            const selected = activities[randomIndex];
+
+            spinCount += 2;
+            const extraSpinX = 360 * spinCount;
+            const extraSpinY = 360 * spinCount;
+
+            const cube = document.getElementById('cube');
+            cube.style.transform =
+                'rotateX(' + (selected.rotateX + extraSpinX) + 'deg) ' +
+                'rotateY(' + (selected.rotateY + extraSpinY) + 'deg)';
+
+            document.getElementById('result').textContent = selected.task;
+
+            speakActivity(selected.task);
+        });
+
+        function speakActivity(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'he-IL';
+            msg.rate = 0.9;
+            window.speechSynthesis.speak(msg);
+        }
+
+        document.getElementById('speakBtn').addEventListener('click', function() {
+            const text = document.getElementById('result').textContent;
+            if (text) {
+                speakActivity(text);
+            }
+        });
+    </script>
+
+</body>
+</html>
